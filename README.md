@@ -1,10 +1,10 @@
-# mayaya themes
+# MayaYa
 
-One look across desktop apps and self-hosted web apps, taken from the [mayaya.moe](https://mayaya.moe) website: near-black greys, a soft pink accent, **dark text on pink**, white on hover, and rounded pill-shaped buttons.
+One look across desktop apps and self-hosted web apps, taken from my website [MayaYa.moe](https://mayaya.moe): near-black greys, a soft pink accent, **dark text on pink**, white on hover, and rounded pill-shaped buttons.
 
-<img src="screenshots/mayaya-moe.png" alt="The mayaya.moe home page: dark background, pink pill navigation bar">
+<img src="screenshots/mayaya-moe.png" alt="The MayaYa.moe home page: dark background, pink pill navigation bar">
 
-*[mayaya.moe](https://mayaya.moe), where the look comes from.*
+*[MayaYa.moe](https://mayaya.moe), where the look comes from.*
 
 <img src="assets/palette.png" width="700" alt="Palette: #121212 background, #1E1E1E cards, #2A2A2A buttons, #EEC1EB accent, #D9A6D5 second accent, #EEEEEE text">
 
