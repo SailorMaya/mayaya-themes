@@ -1,0 +1,63 @@
+/* OPTIONAL add-on to mayaya.css, for a single sign-on setup (e.g. the Jellyfin SSO plugin plus a
+   button in the login disclaimer). Shows only the SSO button and Quick Connect, as matching pink
+   pills. Paste it below mayaya.css in Custom CSS. Leave it out to keep the normal password login. */
+/* Hide username/password form, public user tiles, and the Manual Login / Forgot Password / Change Server buttons */
+#loginPage .manualLoginForm,
+#loginPage #divUsers,
+#loginPage .btnManual,
+#loginPage .btnForgotPassword,
+#loginPage .btnSelectServer {
+  display: none !important;
+}
+
+/* Keep the "Please sign in" heading even when Jellyfin swaps to the manual form */
+#loginPage .visualLoginForm {
+  display: block !important;
+}
+
+/* Stack: SSO button first, then Quick Connect */
+#loginPage .readOnlyContent {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5em;
+  max-width: 20em;
+  width: 100%;
+}
+#loginPage .loginDisclaimerContainer {
+  order: -1;
+  width: 100%;
+  margin: 0 !important;
+}
+#loginPage .loginDisclaimer {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#loginPage .loginDisclaimer form {
+  margin: 0;
+}
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .readOnlyContent .btnQuick {
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* SSO button and Quick Connect match: pink pills with dark text (mayaya.moe look) */
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .readOnlyContent .btnQuick {
+  background: #EEC1EB !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+  text-shadow: none !important;
+}
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .loginDisclaimer .button-submit *,
+#loginPage .readOnlyContent .btnQuick,
+#loginPage .readOnlyContent .btnQuick * {
+  color: #121212 !important;
+  text-shadow: none !important;
+}
+#loginPage .loginDisclaimer .button-submit:hover,
+#loginPage .readOnlyContent .btnQuick:hover {
+  background: #fff !important;
+}

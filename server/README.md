@@ -5,7 +5,7 @@
 | [Unraid](#unraid) | `unraid/` | User Script at array start |
 | [Home Assistant](#home-assistant) | `home-assistant/mayaya.yaml` | HA theme |
 | [Sonarr / Radarr](#sonarr--radarr) | `sonarr-radarr/90-mayaya-theme` | linuxserver container init script |
-| [Jellyfin](#jellyfin) | `jellyfin/mayaya.css` | Custom CSS (on top of Monochromic) |
+| [Jellyfin](#jellyfin) | `jellyfin/mayaya.css` (+ optional `login-sso.css`) | Custom CSS (on top of Monochromic) |
 | [FileBrowser Quantum](#filebrowser-quantum) | `filebrowser/mayaya.css` | `customCSS` setting |
 | [Navidrome](#apps-themed-through-a-reverse-proxy) | `navidrome/mayaya.css` | reverse proxy |
 | [Audiobookshelf](#apps-themed-through-a-reverse-proxy) | `audiobookshelf/mayaya.css` | reverse proxy |
@@ -55,7 +55,9 @@ This builds on the [Monochromic](https://github.com/CTalvio/Monochromic) theme b
 
 It sets Monochromic's accent to pink, and adds dark text on pink, the site's dark greys, and pink sliders, chapter markers and switches. It also overrides Jellyfin 12's MUI colour variables.
 
-The **"Login page" section** (from the comment `Login page: only "Sign in with Authelia"` down to the next section) is for an SSO setup. It hides the username/password form and shows only an SSO button (made with Jellyfin's login disclaimer and the SSO plugin) and Quick Connect, as matching pink pills. Remove that section if you log in with a password.
+The login page keeps the normal username/password form, with a pink **Sign In** pill and pill inputs.
+
+**Optional: single sign-on only.** If you log in through SSO (for example the Jellyfin SSO plugin, with a button in *Branding → Login disclaimer*), paste `jellyfin/login-sso.css` below `mayaya.css` as well. It hides the password form, the user tiles and the Forgot Password / Change Server buttons, and shows only your SSO button and Quick Connect as matching pink pills.
 
 ## FileBrowser Quantum
 

@@ -255,68 +255,6 @@ progress::-webkit-progress-bar {
 	background-color: rgba(var(--accent), .6);
 }
 
-/* ===== Login page: only "Sign in with Authelia" (login disclaimer) + Quick Connect ===== */
-/* Hide username/password form, public user tiles, and the Manual Login / Forgot Password / Change Server buttons */
-#loginPage .manualLoginForm,
-#loginPage #divUsers,
-#loginPage .btnManual,
-#loginPage .btnForgotPassword,
-#loginPage .btnSelectServer {
-  display: none !important;
-}
-
-/* Keep the "Please sign in" heading even when Jellyfin swaps to the manual form */
-#loginPage .visualLoginForm {
-  display: block !important;
-}
-
-/* Stack: Authelia button first, then Quick Connect */
-#loginPage .readOnlyContent {
-  display: flex !important;
-  flex-direction: column;
-  gap: 0.5em;
-  max-width: 20em;
-  width: 100%;
-}
-#loginPage .loginDisclaimerContainer {
-  order: -1;
-  width: 100%;
-  margin: 0 !important;
-}
-#loginPage .loginDisclaimer {
-  width: 100%;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-#loginPage .loginDisclaimer form {
-  margin: 0;
-}
-#loginPage .loginDisclaimer .button-submit,
-#loginPage .readOnlyContent .btnQuick {
-  width: 100%;
-  margin: 0 !important;
-}
-
-/* Authelia button and Quick Connect match: pink pills with dark text (mayaya.moe look) */
-#loginPage .loginDisclaimer .button-submit,
-#loginPage .readOnlyContent .btnQuick {
-  background: #EEC1EB !important;
-  border-radius: 999px !important;
-  font-weight: 600;
-  text-shadow: none !important;
-}
-#loginPage .loginDisclaimer .button-submit,
-#loginPage .loginDisclaimer .button-submit *,
-#loginPage .readOnlyContent .btnQuick,
-#loginPage .readOnlyContent .btnQuick * {
-  color: #121212 !important;
-  text-shadow: none !important;
-}
-#loginPage .loginDisclaimer .button-submit:hover,
-#loginPage .readOnlyContent .btnQuick:hover {
-  background: #fff !important;
-}
-
 /* ===== mayaya.moe look (2026-12-26) ===========================================
    Site palette on top of Monochromic: #121212 background, #1e1e1e cards,
    pink accent #EEC1EB (set in --accent above), dark text on pink, pill buttons,

@@ -4,6 +4,22 @@ One look across desktop apps and self-hosted web apps, taken from the [mayaya.mo
 
 <img src="assets/palette.png" width="700" alt="Palette: #121212 background, #1E1E1E cards, #2A2A2A buttons, #EEC1EB accent, #D9A6D5 second accent, #EEEEEE text">
 
+## Screenshots
+
+**HyDE (Hyprland):** kitty, waybar and a GTK file manager
+<img src="screenshots/hyde.png" alt="HyDE desktop with the Mayaya theme: kitty terminal and a file manager with pink folders">
+
+**Unraid**
+<img src="screenshots/unraid-dashboard.png" alt="Unraid dashboard with the mayaya theme">
+
+| Home Assistant | Sonarr |
+|---|---|
+| <img src="screenshots/ha-overview.png" alt="Home Assistant overview dashboard"> | <img src="screenshots/sonarr.png" alt="Sonarr calendar (entries blurred)"> |
+| **Audiobookshelf** | **Authelia** |
+| <img src="screenshots/abs-app.png" alt="Audiobookshelf"> | <img src="screenshots/authelia.png" alt="Authelia sign-in page"> |
+| **Jellyfin** (login page) | |
+| <img src="screenshots/jellyfin.png" alt="Jellyfin login page with pink pill buttons"> | |
+
 ## What's included
 
 **Desktop**
