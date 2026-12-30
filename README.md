@@ -1,5 +1,7 @@
 # MayaYa themes
 
+<img src="assets/banner.png" alt="MayaYa themes">
+
 One look across desktop apps and self-hosted web apps, taken from my website [MayaYa.moe](https://mayaya.moe): near-black greys, a soft pink accent, **dark text on pink**, white on hover, and rounded pill-shaped buttons.
 
 <img src="assets/palette.png" width="700" alt="Palette: #121212 background, #1E1E1E cards, #2A2A2A buttons, #EEC1EB accent, #D9A6D5 second accent, #EEEEEE text">
