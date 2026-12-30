@@ -1,4 +1,4 @@
-# MayaYa
+# MayaYa themes
 
 One look across desktop apps and self-hosted web apps, taken from my website [MayaYa.moe](https://mayaya.moe): near-black greys, a soft pink accent, **dark text on pink**, white on hover, and rounded pill-shaped buttons.
 
