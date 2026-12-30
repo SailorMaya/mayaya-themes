@@ -1,0 +1,201 @@
+#!/bin/bash
+# mayaya.moe theme for Sonarr/Radarr (2026-12-26). Runs at every container
+# start (linuxserver custom-cont-init.d): writes the CSS into the UI folder and
+# links it from index.html. Source of the CSS: this file only.
+for UI in /app/sonarr/bin/UI /app/radarr/bin/UI; do
+    [ -f "$UI/index.html" ] || continue
+    cat > "$UI/Content/mayaya.css" <<'MAYAYA_CSS_EOF'
+/* mayaya.moe look for Sonarr / Radarr v4+ (added 2026-12-26).
+   Inlined into UI/index.html at container start by
+   /custom-cont-init.d/90-mayaya-theme.
+   Their themes are inline CSS variables on <html>, so !important wins. */
+:root {
+    --primaryColor: #EEC1EB !important;
+    --infoColor: #EEC1EB !important;
+    --selectedColor: #EEC1EB !important;
+    --sonarrBlue: #EEC1EB !important;
+    --radarrYellow: #EEC1EB !important;
+    --themeBlue: #EEC1EB !important;
+    --themeAlternateBlue: #d9a6d5 !important;
+    --themeRed: #EEC1EB !important;
+    --themeDarkColor: #1a1a1a !important;
+    --themeLightColor: #2a2a2a !important;
+
+    --textColor: #e6e6e6 !important;
+    --defaultColor: #e6e6e6 !important;
+    --linkColor: #EEC1EB !important;
+    --linkHoverColor: #ffffff !important;
+    --defaultLinkHoverColor: #EEC1EB !important;
+
+    --pageBackground: #121212 !important;
+    --pageFooterBackground: rgba(0, 0, 0, 0.25) !important;
+    --pageHeaderBackgroundColor: #121212 !important;
+    --sidebarColor: #e6e6e6 !important;
+    --sidebarBackgroundColor: #121212 !important;
+    --sidebarActiveBackgroundColor: #1e1e1e !important;
+    --toolbarColor: #e6e6e6 !important;
+    --toolbarBackgroundColor: #1a1a1a !important;
+    --toolbarMenuItemBackgroundColor: #1e1e1e !important;
+    --toolbarMenuItemHoverBackgroundColor: #2a2a2a !important;
+    --toolbarLabelColor: #e6e6e6 !important;
+    --toobarButtonHoverColor: #EEC1EB !important;
+    --toobarButtonSelectedColor: #EEC1EB !important;
+
+    --cardBackgroundColor: #1e1e1e !important;
+    --cardAlternateBackgroundColor: #1e1e1e !important;
+    --cardCenterBackgroundColor: #1a1a1a !important;
+    --cardShadowColor: #000 !important;
+    --modalBackgroundColor: #1e1e1e !important;
+    --modalBackdropBackgroundColor: rgba(0, 0, 0, 0.7) !important;
+    --popoverTitleBackgroundColor: #2a2a2a !important;
+    --popoverTitleBorderColor: #1e1e1e !important;
+    --popoverBodyBackgroundColor: #1e1e1e !important;
+    --popoverArrowBorderColor: #1e1e1e !important;
+    --calendarBackgroundColor: #1a1a1a !important;
+    --calendarTodayBackgroundColor: rgba(238, 193, 235, 0.10) !important;
+    --calendarBorderColor: #2a2a2a !important;
+    --addSeriesBackgroundColor: #1e1e1e !important;
+    --seriesBackgroundColor: #1e1e1e !important;
+    --movieBackgroundColor: #1e1e1e !important;
+    --addMovieBackgroundColor: #1e1e1e !important;
+    --seasonBackgroundColor: #1e1e1e !important;
+    --episodesBackgroundColor: #1a1a1a !important;
+    --collapseButtonBackgroundColor: #1a1a1a !important;
+    --searchIconContainerBackgroundColor: #1a1a1a !important;
+    --logEventsBackgroundColor: #1a1a1a !important;
+    --tableRowHoverBackgroundColor: rgba(238, 193, 235, 0.06) !important;
+
+    --menuItemColor: #e6e6e6 !important;
+    --menuItemHoverColor: #ffffff !important;
+    --menuItemHoverBackgroundColor: transparent !important;
+
+    --inputBackgroundColor: #1a1a1a !important;
+    --inputReadOnlyBackgroundColor: #161616 !important;
+    --inputBorderColor: #2a2a2a !important;
+    --inputFocusBorderColor: #EEC1EB !important;
+    --inputFocusBoxShadowColor: rgba(238, 193, 235, 0.25) !important;
+    --inputSelectedBackgroundColor: rgba(238, 193, 235, 0.08) !important;
+    --sliderAccentColor: #EEC1EB !important;
+    --advancedFormLabelColor: #EEC1EB !important;
+
+    --defaultButtonTextColor: #e6e6e6 !important;
+    --defaultBackgroundColor: #1e1e1e !important;
+    --defaultBorderColor: #2a2a2a !important;
+    --defaultHoverBackgroundColor: #2a2a2a !important;
+    --defaultHoverBorderColor: #EEC1EB !important;
+    --primaryBackgroundColor: #EEC1EB !important;
+    --primaryBorderColor: #EEC1EB !important;
+    --primaryHoverBackgroundColor: #ffffff !important;
+    --primaryHoverBorderColor: #ffffff !important;
+
+    --scrollbarBackgroundColor: #3a3a3a !important;
+    --scrollbarHoverBackgroundColor: #EEC1EB !important;
+    --progressBarBackgroundColor: #2a2a2a !important;
+    --colorImpairedPrimaryGradient: #d9a6d5 !important;
+    --alertInfoBorderColor: #EEC1EB !important;
+    --alertInfoBackgroundColor: rgba(238, 193, 235, 0.08) !important;
+}
+html, body { background: #121212; font-family: system-ui, sans-serif !important; }
+::selection { background: #EEC1EB; color: #121212; }
+
+/* buttons: pills; primary is pink with dark text */
+button[class*="Button-button"],
+a[class*="Button-button"],
+[class*="SpinnerButton-button"],
+[class*="SpinnerErrorButton-button"] {
+    border-radius: 999px !important;
+}
+[class*="Button-primary"] { color: #121212 !important; font-weight: 600; }
+
+/* inputs and selects rounded */
+input[class*="Input-input"],
+input[class*="TextInput-input"],
+select[class*="SelectInput-select"],
+[class*="EnhancedSelectInput-enhancedSelect"],
+[class*="TagInput-input"],
+textarea[class*="TextArea-input"] {
+    border-radius: 10px !important;
+}
+
+/* top bar: dark with a pink line */
+[class*="PageHeader-header"] {
+    border-bottom: 1px solid rgba(238, 193, 235, 0.25);
+}
+[class*="PageHeader-logo"] img,
+[class*="PageHeader-logoContainer"] img { filter: none; }
+
+/* sidebar: active item gets a pink edge and pink text */
+[class*="PageSidebarItem-isActiveItem"],
+[class*="PageSidebarItem-isActiveParentItem"] {
+    border-left-color: #EEC1EB !important;
+}
+[class*="PageSidebarItem-isActiveLink"] { color: #EEC1EB !important; }
+
+/* cards and modals rounded like the site */
+[class*="SeriesIndexPoster-content"],
+[class*="MovieIndexPoster-content"],
+[class*="SeriesIndexOverview-content"],
+[class*="Card-card"],
+[class*="ModalContent-modalContent"],
+[class*="ModalContent-modal"],
+[class*="FieldSet-fieldSet"] { border-radius: 14px; }
+
+/* page tabs */
+[class*="Tabs-tab"][class*="selected"],
+.react-tabs__tab--selected { border-bottom-color: #EEC1EB !important; color: #EEC1EB !important; }
+
+/* scrollbars like the site */
+* { scrollbar-color: #3a3a3a #121212; }
+
+/* posters rounded */
+[class*="SeriesIndexPoster-content"],
+[class*="MovieIndexPoster-content"] { border-radius: 12px; overflow: hidden; }
+
+/* logos tinted pink */
+img[alt="Sonarr Logo"] { filter: hue-rotate(110deg) saturate(0.55) brightness(1.15); }
+img[alt="Radarr Logo"] { filter: hue-rotate(255deg) saturate(0.5) brightness(1.1); }
+
+/* calendar: the current view button (rendered disabled) is the selected pill */
+[class*="CalendarHeader-viewButtonsContainer"] button:disabled,
+[class*="CalendarHeader-viewButton"]:disabled {
+    background: #EEC1EB !important;
+    border-color: #EEC1EB !important;
+    color: #121212 !important;
+    opacity: 1 !important;
+}
+
+/* header search: a proper pill box instead of a curved underline */
+input[class*="SeriesSearchInput-input"],
+input[class*="MovieSearchInput-input"] {
+    border: 1px solid #2a2a2a !important;
+    border-radius: 999px !important;
+    background-color: #1a1a1a !important;
+    padding: 6px 14px !important;
+    height: auto !important;
+    width: 240px !important;
+    transition: border-color 0.15s;
+}
+input[class*="SeriesSearchInput-input"]:hover,
+input[class*="MovieSearchInput-input"]:hover { border-color: rgba(238, 193, 235, 0.45) !important; }
+input[class*="SeriesSearchInput-input"]:focus,
+input[class*="MovieSearchInput-input"]:focus { border-color: #EEC1EB !important; }
+input[class*="SeriesSearchInput-input"]::placeholder,
+input[class*="MovieSearchInput-input"]::placeholder { color: #888 !important; }
+
+/* dropdown menus: hover shows a pink outline, text stays light */
+[class*="MenuItem-menuItem"]:hover,
+[class*="MenuItem-menuItem"]:focus {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1px #EEC1EB;
+    border-radius: 8px;
+    text-decoration: none !important;
+}
+MAYAYA_CSS_EOF
+    V=$(md5sum "$UI/Content/mayaya.css" | cut -c1-8)
+    # remove only an earlier link tag (it sits on the same line as </head>)
+    sed -i 's|<link rel="stylesheet" href="/Content/mayaya.css[^>]*>||g' "$UI/index.html"
+    grep -q '</head>' "$UI/index.html" || { echo "[mayaya-theme] no </head> in $UI/index.html, skipped"; continue; }
+    sed -i "s|</head>|<link rel=\"stylesheet\" href=\"/Content/mayaya.css?v=$V\"></head>|" "$UI/index.html"
+    echo "[mayaya-theme] themed $UI (v=$V)"
+done

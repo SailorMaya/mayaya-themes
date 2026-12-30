@@ -1,0 +1,657 @@
+@import url('https://ctalvio.github.io/Monochromic/default_style.css');
+@import url('https://ctalvio.github.io/Monochromic/customcolor-advanced_style.css');
+:root {--accent: 238, 193, 235;} /* mayaya.moe pink #EEC1EB (was 98, 121, 205) */
+:root {--rounding: 12px;}
+
+.dialog,
+.mainDrawer,
+.toast,
+.appfooter {
+    background-color: rgba(8, 8, 8, 0.85);
+}
+@supports (backdrop-filter: blur(15px)) {
+  .dialog, .mainDrawer, .toast, .appfooter {
+    backdrop-filter: blur(15px);
+    background-color: rgba(0, 0, 0, 0.35);
+  }
+}
+
+.blurhash-canvas {
+  filter: none;
+}
+
+/*Cosmetic fixes for quirks (drop down padding and dialogue hover rounding)*/
+.detailTrackSelect {
+    padding-left: .2em !important;
+}
+@media all and (max-width: 100em){
+   .detailTrackSelect {
+     padding-left: .5em !important;
+  }
+}
+
+.actionSheetMenuItem:hover {
+  border-radius: 0 !important;
+}
+
+.itemsContainer>.card>.cardBox {
+   margin-left: 0.6em !important;
+}
+
+@media all and (min-width: 131.25em){
+  #castContent .cardScalable {
+    width: calc(6.3vw - 1.2em) !important; 
+    height: calc(6.3vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 120em) and (max-width: 131.25em){
+  #castContent .cardScalable {
+    width:  calc(6.4vw - 1.2em) !important; 
+    height: calc(6.4vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 100em) and (max-width: 120em){
+  #castContent .cardScalable {
+    width:  calc(7.6vw - 1.2em) !important; 
+    height: calc(7.6vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 87.5em) and (max-width: 100em){
+  #castContent .cardScalable {
+    width:  calc(9.3vw - 1.2em) !important; 
+    height: calc(9.3vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 75em) and (max-width: 87.5em){
+  #castContent .cardScalable {
+    width:  calc(10.5vw - 1.2em) !important; 
+    height: calc(10.5vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 50em) and (max-width: 75em){
+  #castContent .cardScalable {
+    width:  calc(15vw - 1.2em) !important; 
+    height: calc(15vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 43.75em) and (max-width: 50em){
+  #castContent .cardScalable {
+    width:  calc(20.1vw - 1.2em) !important; 
+    height: calc(20.1vw - 1.2em) !important;
+  }
+}
+@media all and (min-width: 25em) and (max-width: 43.75em){
+  #castContent .cardScalable {
+    width:  calc(31.2vw - 1.2em) !important; 
+    height: calc(31.2vw - 1.2em) !important;
+  }
+}
+@media all and (max-width: 25em){
+  #castContent .cardScalable {
+    width:  calc(40vw - 1.2em) !important;
+    height: calc(40vw - 1.2em) !important;
+  }
+}
+
+/*Card indicators*/
+.cardIndicators,
+.listItemIndicators {
+  right: 0;
+  top: 0;
+}
+.innerCardFooter {
+  border-radius: 0px var(--rounding) !important;
+  box-shadow: 1px -1px 4px 0 rgba(0,0,0,0.3);
+}
+.countIndicator, .playedIndicator {
+  border-radius: 0px var(--rounding) !important;
+  box-shadow: -1px 1px 4px 0 rgba(0,0,0,0.3);
+}
+.countIndicator {
+  background: rgba(var(--accent),0.8);
+}
+.playedIndicator, .innerCardFooter {
+  background: rgba(0,0,0,0.4)
+}
+
+/*Accenting*/
+.drawer-open {
+    box-shadow: 0px 0px 5px rgba(var(--accent), 1) !important;
+    border-right: solid 1px rgba(var(--accent), 1) !important;
+}
+
+.preload {
+    background-color: black;
+}
+.backgroundContainer {
+    background-color: rgba(var(--accent),0.17) !important;
+}
+.formDialogHeader,
+.formDialogFooter {
+    background-color: rgba(var(--accent),0.15) !important;
+}
+.button-flat:hover {
+	background: rgba(var(--accent),0.25);
+}
+.paper-icon-button-light:hover {
+  background-color: rgba(var(--accent),0.25) !important;
+}
+
+.navMenuOption-selected {
+  color: white;
+}
+
+.subtitleappearance-preview {
+  background: linear-gradient(140deg,rgba(var(--accent)),#111) !important;
+}
+.navMenuOption-selected, .selectionCommandsPanel {
+    background: rgba(var(--accent), 0.8) !important;
+}
+.raised,
+.fab,
+a[data-role="button"] {
+  background: rgba(var(--accent), 0.8) !important;
+	transition: all 0.2s !important;
+}
+
+/*Glow accent*/
+.raised.homeLibraryButton {
+    box-shadow: 0px 0px 5px rgba(var(--accent), 0) !important;
+    border: solid 1px rgba(var(--accent),0) !important;
+}
+.cardOverlayContainer:hover,
+.dialog,
+.toast,
+.raised.homeLibraryButton:hover {
+  box-shadow: 0px 0px 5px rgb(var(--accent)) !important;
+  border: solid 1px rgba(var(--accent),0.6) !important;
+}
+.cardOverlayContainer {
+  border: solid 1px rgba(var(--accent),0.0) !important;
+}
+
+/*Various box-shadows*/
+.cardBox:not(.visualCardBox) .cardPadder, .cardContent-shadow {
+    box-shadow: none !important;
+}
+body, h1, h2, h3, h4, .textActionButton, .emby-button-foreground  {
+  text-shadow: 0px 0px 4px rgba(0,0,0,.6) !important;
+}
+.blurhashed {
+    box-shadow: 0 0 4px 0 rgba(0,0,0,.6) !important;
+}
+
+/*Change look of fields*/
+.infoBanner {
+    background: rgba(var(--accent),0.15) !important;
+}
+fieldset {
+    border: 1px solid rgba(var(--accent), 0.3);
+}
+.checkboxOutline,
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+  border: none !important;
+  background: rgba(0, 0, 0, 0.5); 
+}
+#itemDetailPage .emby-select-withcolor {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/*Change look of in-focus fields*/
+.emby-checkbox:checked + span + .checkboxOutline,
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus,
+.itemSelectionPanel {
+  border: none !important;
+  background: rgba(var(--accent), 0.25) !important;
+}
+.checkboxIcon {
+    color: rgba(var(--accent));
+}
+
+progress {
+  border: 0px solid rgba(255, 255, 255, 0.22);
+}
+progress::-webkit-progress-bar {
+  border: 0px solid rgba(255, 255, 255, 0.22);
+}
+.taskProgressOuter {
+  border: 0px solid rgba(255, 255, 255, 0.22);
+}
+
+/*Style backdrop*/
+.backdropImage {
+  filter: blur(18px) saturate(120%) contrast(120%) brightness(40%);
+}
+@media all and (max-width: 32em) {
+  .itemBackdrop {
+    filter: blur(18px) saturate(120%) contrast(120%) brightness(40%);
+  }
+}
+
+/*Colors for loading spinner and other stuff*/
+.mdl-spinner__layer-1 {border-color: rgba(var(--accent), 1);}
+.mdl-spinner__layer-2 {border-color: rgba(var(--accent), .8);}
+.mdl-spinner__layer-3 {border-color: rgba(var(--accent), .6);}
+.mdl-spinner__layer-4 {border-color: rgba(var(--accent), .5);}
+
+
+.defaultCardBackground1 {
+	background-color: rgba(var(--accent), .5);
+}
+.defaultCardBackground2 {
+	background-color: rgba(var(--accent), .4);
+}
+.defaultCardBackground3 {
+	background-color: rgba(var(--accent), .8);
+}
+.defaultCardBackground4 {
+	background-color: rgba(var(--accent), .7);
+}
+.defaultCardBackground5 {
+	background-color: rgba(var(--accent), .6);
+}
+
+/* ===== Login page: only "Sign in with Authelia" (login disclaimer) + Quick Connect ===== */
+/* Hide username/password form, public user tiles, and the Manual Login / Forgot Password / Change Server buttons */
+#loginPage .manualLoginForm,
+#loginPage #divUsers,
+#loginPage .btnManual,
+#loginPage .btnForgotPassword,
+#loginPage .btnSelectServer {
+  display: none !important;
+}
+
+/* Keep the "Please sign in" heading even when Jellyfin swaps to the manual form */
+#loginPage .visualLoginForm {
+  display: block !important;
+}
+
+/* Stack: Authelia button first, then Quick Connect */
+#loginPage .readOnlyContent {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5em;
+  max-width: 20em;
+  width: 100%;
+}
+#loginPage .loginDisclaimerContainer {
+  order: -1;
+  width: 100%;
+  margin: 0 !important;
+}
+#loginPage .loginDisclaimer {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#loginPage .loginDisclaimer form {
+  margin: 0;
+}
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .readOnlyContent .btnQuick {
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* Authelia button and Quick Connect match: pink pills with dark text (mayaya.moe look) */
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .readOnlyContent .btnQuick {
+  background: #EEC1EB !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+  text-shadow: none !important;
+}
+#loginPage .loginDisclaimer .button-submit,
+#loginPage .loginDisclaimer .button-submit *,
+#loginPage .readOnlyContent .btnQuick,
+#loginPage .readOnlyContent .btnQuick * {
+  color: #121212 !important;
+  text-shadow: none !important;
+}
+#loginPage .loginDisclaimer .button-submit:hover,
+#loginPage .readOnlyContent .btnQuick:hover {
+  background: #fff !important;
+}
+
+/* ===== mayaya.moe look (2026-12-26) ===========================================
+   Site palette on top of Monochromic: #121212 background, #1e1e1e cards,
+   pink accent #EEC1EB (set in --accent above), dark text on pink, pill buttons,
+   system font. Selected items turn white on hover. */
+:root {
+  --mm-accent: #EEC1EB;
+  --mm-on-accent: #121212;
+  --mm-line: rgba(238, 193, 235, 0.16);
+  --mm-soft: rgba(238, 193, 235, 0.10);
+}
+
+html, body, .preload {
+  background-color: #121212 !important;
+}
+body, h1, h2, h3, h4, .emby-button, .emby-input, .emby-select, .emby-textarea,
+.navMenuOption, .cardText, .sectionTitle, .pageTitle, .listItemBodyText {
+  font-family: system-ui, sans-serif !important;
+}
+::selection {
+  background: var(--mm-accent);
+  color: var(--mm-on-accent);
+}
+
+/* flat dark background instead of the tinted overlay; backdrops stay visible */
+.backgroundContainer {
+  background-color: #121212 !important;
+}
+.backgroundContainer.withBackdrop {
+  background-color: rgba(18, 18, 18, 0.78) !important;
+}
+.skinHeader-withBackground,
+.skinHeader.semiTransparent {
+  background-color: rgba(18, 18, 18, 0.85) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.skinHeader-withBackground {
+  border-bottom: 1px solid var(--mm-line);
+}
+.dialog, .mainDrawer, .toast, .appfooter {
+  background-color: rgba(30, 30, 30, 0.85) !important;
+}
+.formDialogHeader, .formDialogFooter {
+  background-color: #1a1a1a !important;
+}
+.drawer-open {
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.5) !important;
+  border-right: 1px solid var(--mm-line) !important;
+}
+.dialog, .toast,
+.cardOverlayContainer:hover,
+.raised.homeLibraryButton:hover {
+  box-shadow: 0 0 0 2px var(--mm-accent), 0 6px 12px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid transparent !important;
+}
+.dialog, .toast {
+  box-shadow: 0 0 0 1px var(--mm-line), 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+.toast {
+  border-radius: 999px !important;
+}
+
+/* solid pink buttons with dark text; white on hover */
+.raised:not(.homeLibraryButton),
+.fab,
+a[data-role="button"],
+.button-submit {
+  background: var(--mm-accent) !important;
+  color: var(--mm-on-accent) !important;
+  text-shadow: none !important;
+}
+.raised:not(.homeLibraryButton) *,
+.fab .material-icons,
+.button-submit * {
+  color: var(--mm-on-accent) !important;
+  text-shadow: none !important;
+}
+.raised:not(.homeLibraryButton):hover,
+.fab:hover,
+a[data-role="button"]:hover,
+.button-submit:hover {
+  background: #fff !important;
+}
+.raised, .button-submit, .button-cancel, .button-flat.emby-button {
+  border-radius: 999px !important;
+}
+.raised.button-cancel,
+.button-cancel {
+  background: #2a2a2a !important;
+  color: #eee !important;
+}
+.raised.button-cancel * { color: #eee !important; }
+.raised.button-cancel:hover { background: #333 !important; }
+
+/* library buttons on the home screen: dark cards */
+.raised.homeLibraryButton {
+  background: #1e1e1e !important;
+  color: #eee !important;
+  border-radius: 12px !important;
+}
+.raised.homeLibraryButton * { color: #eee !important; }
+
+/* side menu: faint pink hover, selected = pink pill, selected + hover = white */
+.navMenuOption {
+  border-radius: 999px !important;
+  margin: 2px 8px !important;
+}
+.navMenuOption:hover {
+  background-color: var(--mm-soft) !important;
+}
+.navMenuOption-selected {
+  background: var(--mm-accent) !important;
+  color: var(--mm-on-accent) !important;
+  text-shadow: none !important;
+}
+.navMenuOption-selected * {
+  color: var(--mm-on-accent) !important;
+  text-shadow: none !important;
+}
+.navMenuOption-selected:hover {
+  background: #fff !important;
+}
+.actionSheetMenuItem:hover,
+.listItem-button:hover {
+  background-color: var(--mm-soft) !important;
+}
+
+/* top tabs (Home / Favorites, library tabs) */
+.emby-tab-button-active,
+.emby-tab-button.emby-button-foreground {
+  color: var(--mm-accent) !important;
+}
+.emby-tab-button-active .emby-button-foreground {
+  color: var(--mm-accent) !important;
+}
+
+/* things with a pink background get dark text */
+.selectionCommandsPanel,
+.selectionCommandsPanel *,
+.countIndicator {
+  color: var(--mm-on-accent) !important;
+  text-shadow: none !important;
+}
+.countIndicator {
+  background: rgba(var(--accent), 0.95) !important;
+}
+
+/* inputs: card background, pink ring on focus */
+.emby-input, .emby-textarea, .emby-select-withcolor, .checkboxOutline {
+  background: #1e1e1e !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 12px;
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select-withcolor:focus {
+  background: #1e1e1e !important;
+  border: 1px solid var(--mm-accent) !important;
+  box-shadow: 0 0 0 2px var(--mm-soft) !important;
+}
+.emby-checkbox:checked + span + .checkboxOutline {
+  background: var(--mm-accent) !important;
+  border-color: var(--mm-accent) !important;
+}
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon {
+  color: var(--mm-on-accent) !important;
+}
+fieldset {
+  border: 1px solid var(--mm-line);
+  border-radius: 12px;
+}
+.infoBanner {
+  background: #1e1e1e !important;
+  border-left: 3px solid var(--mm-accent);
+}
+
+/* placeholder cards (no artwork): greys instead of pink */
+.defaultCardBackground1 { background-color: #1e1e1e; }
+.defaultCardBackground2 { background-color: #222; }
+.defaultCardBackground3 { background-color: #262626; }
+.defaultCardBackground4 { background-color: #2a2a2a; }
+.defaultCardBackground5 { background-color: #1a1a1a; }
+
+/* dark scrollbars like the site */
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a !important;
+}
+* {
+  scrollbar-color: #3a3a3a transparent !important;
+}
+
+/* login page card */
+#loginPage .readOnlyContent,
+#loginPage .manualLoginForm {
+  background: #1e1e1e;
+  border: 1px solid var(--mm-line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-sizing: border-box;
+}
+#loginPage .loginDisclaimer {
+  color: #bbb;
+}
+
+/* ---- fixes 2026-12-26 (user feedback): no more Jellyfin blue ---- */
+
+/* Jellyfin 12's MUI palette (CSS variables, prefix --jf-) -> site pink.
+   Covers the header links, Play All button, dropdown menus, alphabet picker,
+   "Reset filters" and everything else that uses primary/secondary. */
+:root[data-theme], [data-theme] {
+  --jf-palette-primary-main: #EEC1EB !important;
+  --jf-palette-primary-light: #f8def6 !important;
+  --jf-palette-primary-dark: #d7a6d3 !important;
+  --jf-palette-primary-contrastText: #121212 !important;
+  --jf-palette-primary-mainChannel: 238 193 235 !important;
+  --jf-palette-primary-lightChannel: 248 222 246 !important;
+  --jf-palette-primary-darkChannel: 215 166 211 !important;
+  --jf-palette-primary-contrastTextChannel: 18 18 18 !important;
+  --jf-palette-secondary-main: #EEC1EB !important;
+  --jf-palette-secondary-light: #f8def6 !important;
+  --jf-palette-secondary-dark: #d7a6d3 !important;
+  --jf-palette-secondary-contrastText: #121212 !important;
+  --jf-palette-secondary-mainChannel: 238 193 235 !important;
+  --jf-palette-secondary-lightChannel: 248 222 246 !important;
+  --jf-palette-secondary-darkChannel: 215 166 211 !important;
+  --jf-palette-secondary-contrastTextChannel: 18 18 18 !important;
+  --jf-palette-action-hover: rgba(238, 193, 235, 0.12) !important;
+  --jf-palette-action-focus: #EEC1EB !important;
+  --jf-palette-background-default: #121212 !important;
+  --jf-palette-background-paper: #1e1e1e !important;
+  --jf-palette-background-paperChannel: 30 30 30 !important;
+  --jf-palette-AppBar-defaultBg: #121212 !important;
+  --jf-palette-text-primary: #eee !important;
+}
+
+/* MUI bits: dark text on pink, pill Play All group, rounded menus */
+.MuiButton-containedPrimary, .MuiButton-containedSecondary,
+.MuiButtonGroup-root .MuiButton-contained {
+  color: #121212 !important;
+  text-shadow: none !important;
+}
+.MuiButton-containedPrimary .MuiSvgIcon-root,
+.MuiButtonGroup-root .MuiButton-contained .MuiSvgIcon-root {
+  color: #121212 !important;
+}
+.MuiButton-containedPrimary:hover,
+.MuiButtonGroup-root .MuiButton-contained:hover {
+  background-color: #fff !important;
+}
+.MuiButtonGroup-root {
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+.MuiButtonGroup-grouped {
+  border-radius: 0 !important;
+}
+.MuiButtonGroup-grouped:not(:last-of-type) {
+  border-right-color: rgba(18, 18, 18, 0.35) !important;
+}
+.MuiMenu-paper, .MuiPopover-paper {
+  background-color: #1e1e1e !important;
+  background-image: none !important;
+  border: 1px solid var(--mm-line);
+  border-radius: 12px !important;
+}
+.MuiMenuItem-root {
+  border-radius: 8px;
+  margin: 0 4px;
+}
+.MuiMenuItem-root.Mui-selected {
+  background-color: rgba(238, 193, 235, 0.18) !important;
+  color: #EEC1EB !important;
+}
+.MuiMenuItem-root:hover {
+  background-color: rgba(238, 193, 235, 0.10) !important;
+}
+
+/* alphabet picker: selected letter = small pink circle with dark text */
+.alphaPickerButton-selected,
+.alphaPickerButton.Mui-selected {
+  background-color: #EEC1EB !important;
+  color: #121212 !important;
+  border-radius: 999px !important;
+  text-shadow: none !important;
+}
+
+/* player: chapter markers (watched part) and other legacy blue */
+.sliderMarker.watched {
+  background-color: #EEC1EB !important;
+}
+.listItemIcon:not(.listItemIcon-transparent) {
+  color: #121212 !important;
+}
+
+/* login screen: no backdrop image, just the dark background */
+html:has(#loginPage:not(.hide)) .backdropContainer,
+html:has(#loginPage:not(.hide)) .backgroundContainer {
+  display: none !important;
+}
+html:has(#loginPage:not(.hide)) body {
+  background: #121212 !important;
+}
+/* Monochromic puts an imgur picture on the login page itself */
+html body #loginPage {
+  background: #121212 !important;
+  background-image: none !important;
+}
+
+/* generated from Jellyfin 12.4's own CSS: every hard-coded #00a4dc / rgba(0,164,220) -> pink */
+.mdl-spinner__layer-1{border-color:#EEC1EB !important}
+.mdl-spinner__layer-2{border-color:#EEC1EB !important}
+.mdl-spinner__layer-3{border-color:#EEC1EB !important}
+.mdl-spinner__layer-4{border-color:#EEC1EB !important}
+.listItemImageButton:hover{background:rgba(238,193,235,.2) !important;color:#EEC1EB !important}
+.listItemIcon:not(.listItemIcon-transparent){background-color:#EEC1EB !important}
+progress::-moz-progress-bar{background-color:#EEC1EB !important}
+progress::-webkit-progress-value{background-color:#EEC1EB !important}
+progress[aria-valuenow]:before{background-color:#EEC1EB !important}
+div[data-role=controlgroup] a.ui-btn-active{background:#EEC1EB !important}
+.playbackProgress>div{background-color:#EEC1EB !important}
+.button-accent-flat{color:#EEC1EB !important}
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__track{background:rgba(238,193,235,.5) !important}
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__thumb{background:#EEC1EB !important}
+.mdl-switch__input:checked:focus+.mdl-switch__label+.mdl-switch__trackContainer .mdl-switch__focus-helper{background-color:rgba(238,193,235,.26) !important;box-shadow:0 0 0 1.39em rgba(238,193,235,.26) !important}
+.mdl-slider{color:#EEC1EB !important}
+.mdl-slider::-webkit-slider-thumb{background:#EEC1EB !important}
+.mdl-slider::-moz-range-thumb{background:#EEC1EB !important}
+.mdl-slider::-ms-thumb{background:#EEC1EB !important}
+.mdl-slider-background-lower{background-color:#EEC1EB !important}
+.sliderMarker.watched{background-color:#EEC1EB !important}
+#dialogToc .toc li a:active,#dialogToc .toc li a:hover{color:#EEC1EB !important}
+.mdl-radio.show-focus .mdl-radio__button:focus+.mdl-radio__circles .mdl-radio__outer-circle{color:#EEC1EB !important}
+.mdl-radio.show-focus .mdl-radio__button:focus+.mdl-radio__circles .mdl-radio__inner-circle{color:#EEC1EB !important}
+.mdl-radio__focus-circle{background:#EEC1EB !important}
+.syncPlayIconCircle{background:rgba(238,193,235,0) !important;box-shadow:0 0 0 0 rgba(238,193,235,0) !important;color:rgba(238,193,235,0) !important}
+.subtitleFeaturePillow{background:#EEC1EB !important}
+.lyricsFeaturePillow{background:#EEC1EB !important}
+.iconOsdProgressInner{background:#EEC1EB !important}
+.jstree-default .jstree-wholerow-clicked{background:#EEC1EB !important}
+/* ===== end mayaya.moe look ===== */

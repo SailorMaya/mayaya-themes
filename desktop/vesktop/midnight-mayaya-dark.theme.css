@@ -1,0 +1,190 @@
+/**
+ * @name midnight (mayaya.moe dark)
+ * @description darker version: panels #121212 like the mayaya.moe main page, #0c0c0c gaps. midnight in the mayaya.moe look: #121212 / #1e1e1e, pink #EEC1EB, white on hover. Made 2026-12-26 from the rosé pine flavor.
+ * @author refact0r (midnight), mayaya.moe colours by SailorMaya
+ * @version 2.1.1
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/midnight-discord
+ * @source https://github.com/refact0r/midnight-discord/blob/master/themes/flavors/midnight-rose-pine.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+ * @donate https://ko-fi.com/refact0r
+*/
+
+/* import theme modules */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+body {
+    /* font, change to '' for default discord font */
+    --font: 'figtree'; /* change to '' for default discord font */
+    --code-font: ''; /* change to '' for default discord font */
+    font-weight: 400 /* normal text font weight. DOES NOT AFFECT BOLD TEXT */;
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+
+    /* animation/transition options */
+    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* top bar options */
+    --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: off; /* off: default window controls, on: custom window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: hide; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url('https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --custom-dms-background: color; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* your own image here if --custom-dms-background is image */ /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(45deg, #EEC1EB, #ffffff); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url(''); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(--bg-3); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* chatbar options */
+    --custom-chatbar: off; /* off: default chatbar, separated: chatbar separated from chat */
+    --chatbar-height: 47px; /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+}
+
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: midnight custom colors */
+
+    /* text colors */
+    --text-0: var(--bg-3); /* text on colored elements */
+    --text-1: #ffffff; /* other normally white text */
+    --text-2: #f2f2f2; /* headings and important text */
+    --text-3: #dddddd; /* normal text */
+    --text-4: #a8a8a8; /* icon buttons and channels */
+    --text-5: #6f6f6f; /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: #2a2a2a; /* dark buttons when clicked */
+    --bg-2: #1e1e1e; /* dark buttons */
+    --bg-3: #0c0c0c; /* spacing, secondary elements */
+    --bg-4: #121212; /* main background color */
+    --hover: rgba(238, 193, 235, 0.08); /* channels and buttons when hovered */
+    --active: rgba(238, 193, 235, 0.16); /* channels and buttons when clicked or selected */
+    --active-2: rgba(238, 193, 235, 0.22); /* extra state for transparent buttons */
+    --message-hover: hsla(250, 0%, 0%, 0.1); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: #f4d4f1; /* links and other accent text */
+    --accent-2: #EEC1EB; /* small accent elements */
+    --accent-3: #EEC1EB; /* accent buttons */
+    --accent-4: #ffffff; /* accent buttons when hovered */
+    --accent-5: #d9a6d5; /* accent buttons when clicked */
+    --accent-new: var(--red-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #43a25a for default */
+    --dnd: var(--red-2); /* change to #d83a42 for default */
+    --idle: var(--yellow-2); /* change to #ca9654 for default */
+    --streaming: var(--purple-2); /* change to #593695 for default */
+    --offline: var(--text-4); /* change to #83838b for default offline color */
+
+    /* border colors */
+    --border-light: rgba(238, 193, 235, 0.10); /* general light border color */
+    --border: rgba(238, 193, 235, 0.16); /* general normal border color */
+    --border-hover: rgba(238, 193, 235, 0.35); /* border color of panels when hovered */
+    --button-border: rgba(238, 193, 235, 0.16); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: #ff9fb0;
+    --red-2: #f28b9b;
+    --red-3: #f28b9b;
+    --red-4: #e57789;
+    --red-5: #d86578;
+
+    --green-1: #b5e8bd;
+    --green-2: #9fd8a8;
+    --green-3: #9fd8a8;
+    --green-4: #88c792;
+    --green-5: #74b57e;
+
+    --blue-1: #b6c8f5;
+    --blue-2: #9fb7ef;
+    --blue-3: #9fb7ef;
+    --blue-4: #8aa5e4;
+    --blue-5: #7793d8;
+
+    --yellow-1: #f9e0ad;
+    --yellow-2: #f6d38f;
+    --yellow-3: #f6d38f;
+    --yellow-4: #eec47a;
+    --yellow-5: #e4b566;
+
+    --purple-1: #f5d6f3;
+    --purple-2: #c9a0e8;
+    --purple-3: #c9a0e8;
+    --purple-4: #b88ddc;
+    --purple-5: #a77bd0;
+}
+
+/* mayaya.moe extras: round DMs button with a pink ring, pink selection */
+::selection { background: #EEC1EB; color: #121212; }
+
+/* ---- 2026-12-26 round 2: more pink, pill buttons and search bars, no window buttons ---- */
+:root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
+    --control-secondary-background-default: transparent !important;
+    --control-secondary-border-default: rgba(238, 193, 235, 0.35) !important;
+    --control-secondary-text-default: #EEC1EB !important;
+    --control-secondary-background-hover: rgba(238, 193, 235, 0.12) !important;
+    --control-secondary-border-hover: #EEC1EB !important;
+    --control-secondary-text-hover: #ffffff !important;
+    --button-outline-primary-text: #EEC1EB !important;
+    --control-primary-background-default: #EEC1EB !important;
+    --control-primary-border-default: #EEC1EB !important;
+    --control-primary-text-default: #121212 !important;
+    --control-primary-background-hover: #ffffff !important;
+    --control-primary-border-hover: #ffffff !important;
+    --control-primary-text-hover: #121212 !important;
+    --input-background-default: #0c0c0c !important;
+    --input-border-default: rgba(238, 193, 235, 0.16) !important;
+}
+
+/* buttons and search bars as pills */
+.button_9OQtot, .button_F7qvhY { border-radius: 999px !important; }
+.searchBar_u88IQl .searchBarComponent_u88IQl,
+.searchBar_i16Ad0 {
+    border-radius: 999px !important;
+    background: #0c0c0c !important;
+    border: 1px solid rgba(238, 193, 235, 0.16) !important;
+    transition: border-color 0.15s;
+}
+.searchBar_u88IQl .searchBarComponent_u88IQl:hover,
+.searchBar_i16Ad0:hover,
+.searchBar_i16Ad0:focus-within { border-color: #EEC1EB !important; }
+
+/* Hyprland manages windows: no minimise/maximise/close buttons */
+.winButtons_3zSH5d, .winButtons_3zSH5d::before { display: none !important; }

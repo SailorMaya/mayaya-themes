@@ -1,0 +1,165 @@
+/* mayaya.moe look for SearXNG, injected by SWAG (sub_filter).
+   Colours/shapes follow mayaya.moe: #121212 background, #1e1e1e cards,
+   pink accent #EEC1EB, pill shapes, system font. Set up 2026-12-23. */
+html:root.theme-dark, html:root.theme-auto, html:root.theme-light {
+  --mm-accent: #EEC1EB;
+  --mm-accent-soft: rgba(238, 193, 235, 0.10);
+  --mm-line: rgba(238, 193, 235, 0.16);
+  --mm-card: #1e1e1e;
+  --color-base-background: #121212;
+  --color-base-background-mobile: #121212;
+  --color-base-font: #eee;
+  --color-base-font-rgb: 238, 238, 238;
+  --color-header-background: #121212;
+  --color-header-border: #2a2a2a;
+  --color-footer-background: #121212;
+  --color-footer-border: #2a2a2a;
+  --color-sidebar-background: #1e1e1e;
+  --color-sidebar-border: #2a2a2a;
+  --color-sidebar-font: #ddd;
+  --color-search-background: #1e1e1e;
+  --color-search-background-hover: #242424;
+  --color-search-border: var(--mm-line);
+  --color-search-font: #eee;
+  --color-search-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --color-autocomplete-background: #1e1e1e;
+  --color-autocomplete-background-hover: var(--mm-accent-soft);
+  --color-autocomplete-border: var(--mm-line);
+  --color-autocomplete-font: #ddd;
+  --color-autocomplete-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  --color-answer-background: #1e1e1e;
+  --color-answer-font: #ddd;
+  --color-result-background: #1e1e1e;
+  --color-result-border: #1e1e1e;
+  --color-result-url-font: #999;
+  --color-result-link-font: var(--mm-accent);
+  --color-result-link-font-highlight: var(--mm-accent);
+  --color-result-link-visited-font: #9470cc;
+  --color-result-description-highlight-font: #fff;
+  --color-result-engines-font: #777;
+  --color-result-publishdate-font: #888;
+  --color-result-search-url-border: #2a2a2a;
+  --color-result-search-url-font: #bbb;
+  --color-result-detail-background: #1a1a1a;
+  --color-result-detail-link: var(--mm-accent);
+  --color-result-image-background: #1e1e1e;
+  --color-url-font: var(--mm-accent);
+  --color-url-visited-font: #9470cc;
+  --color-btn-background: var(--mm-accent);
+  --color-btn-font: #121212;
+  --color-show-btn-background: #1e1e1e;
+  --color-show-btn-font: #ddd;
+  --color-categories-item-selected-font: var(--mm-accent);
+  --color-categories-item-border-selected: var(--mm-accent);
+  --color-loading-indicator: var(--mm-accent);
+  --color-loading-indicator-gap: #1e1e1e;
+  --color-backtotop-background: #1e1e1e;
+  --color-backtotop-border: var(--mm-line);
+  --color-backtotop-font: var(--mm-accent);
+  --color-toolkit-select-background: #1e1e1e;
+  --color-toolkit-select-background-hover: #242424;
+  --color-toolkit-select-border: #2a2a2a;
+  --color-toolkit-checkbox-onoff-on-background: var(--mm-accent);
+  --color-toolkit-checkbox-onoff-on-mark-background: #121212;
+  --color-toolkit-dialog-background: #1e1e1e;
+  --color-toolkit-dialog-border: #2a2a2a;
+  --color-toolkit-tabs-label-border: #2a2a2a;
+  --color-toolkit-tabs-section-border: #2a2a2a;
+  --color-toolkit-badge-background: #2a2a2a;
+  --color-favicon-background-color: #1e1e1e;
+  --color-favicon-border-color: #2a2a2a;
+  --color-settings-tr-hover: var(--mm-accent-soft);
+  --color-settings-table-group-background: #1a1a1a;
+}
+
+body, input, button, select, textarea { font-family: system-ui, sans-serif; }
+::selection { background: var(--mm-accent); color: #121212; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--mm-accent); outline-offset: 2px; }
+
+/* OPTIONAL logo above the name on the front page: put a round logo at /mayaya-theme/logo.png, then remove this comment wrapper.
+( front page: round AYAYA above the name )
+#main_index .index .title { background: none; min-height: 0; margin: 0 auto 1.6rem; }
+#main_index .index .title::before {
+  content: ""; display: block; width: 112px; height: 112px; margin: 0 auto 14px;
+  border-radius: 50%; background: url("/mayaya-theme/logo.png") center / cover no-repeat;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+*/
+#main_index .index .title { background: none; min-height: 0; margin: 0 auto 1.6rem; }
+#main_index .index .title h1 {
+  font-weight: 600; font-size: 2.2rem; letter-spacing: 0.01em; color: #eee;
+  visibility: visible; margin: 0;
+  /* the instance name fades from pink to white */
+  display: inline-block; padding: 0 0.05em;
+  background: linear-gradient(90deg, var(--mm-accent) 0%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+#main_index .index .title { text-align: center; }
+@media screen and (max-width: 79.75em) { #main_index .index div.title h1 { font-size: 1.8rem; } }
+
+/* OPTIONAL logo on the results page: put a round logo at /mayaya-theme/logo.png, then remove this comment wrapper.
+( results page: AYAYA instead of the SearXNG logo )
+#search_logo svg { display: none; }
+#search_logo {
+  display: block; flex: none; box-sizing: border-box; padding: 0; width: 2.8rem; height: 2.8rem; min-width: 2.8rem; max-width: 2.8rem; aspect-ratio: 1; border-radius: 50%; align-self: center;
+  background: url("/mayaya-theme/logo.png") center / cover no-repeat;
+  transition: transform .15s, box-shadow .15s;
+}
+#search_logo:hover, #search_logo:focus-visible { transform: scale(1.08); box-shadow: 0 0 0 2px var(--mm-accent); }
+*/
+
+/* pill search box like the site nav */
+.search_box {
+  border-radius: 999px !important;
+  border: 1px solid var(--mm-line) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.search_box:focus-within { border-color: var(--mm-accent) !important; }
+.search_box { background: var(--color-search-background); }
+#q { border-radius: 999px 0 0 999px !important; background: transparent; }
+#clear_search { background: transparent; }
+#send_search { background: transparent; border-radius: 0 999px 999px 0; padding-right: 1rem; }
+#send_search:hover { background: var(--mm-accent-soft); color: var(--mm-accent); }
+#send_search:hover svg, #clear_search:hover svg { color: var(--mm-accent); }
+.autocomplete { border-radius: 14px; overflow: hidden; }
+.autocomplete li.active, .autocomplete li:hover { color: var(--mm-accent); }
+
+/* category tabs as pills */
+#categories .category label, #categories .category button, #categories_container .category a {
+  border-radius: 999px;
+}
+#categories .category input:checked + label, #categories .category button.selected {
+  background: var(--mm-accent-soft);
+}
+
+/* results as cards, like the site's link cards */
+#urls .result {
+  background: var(--mm-card);
+  border: none !important;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  margin: 0 0 0.9rem 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform .15s, box-shadow .15s;
+}
+#urls .result:hover { box-shadow: 0 0 0 2px var(--mm-accent), 0 6px 12px rgba(0, 0, 0, 0.3); }
+#urls .result h3 a { font-weight: 600; }
+#urls .result.result-images { box-shadow: none; padding: 0.4rem; }
+#urls .result.result-images:hover { transform: none; }
+#sidebar .infobox, .answer, #answers .answer, #corrections, #suggestions {
+  border-radius: 12px; border-color: #2a2a2a !important;
+}
+#infoboxes .infobox, #sidebar > div { background: var(--mm-card); border-radius: 12px; border: none; }
+
+/* buttons and pagination as pills */
+input[type="submit"], button.button, .button, #pagination button, #pagination input[type="submit"],
+#backToTop, select { border-radius: 999px !important; }
+
+footer { color: #777; }
+footer a { color: #999; }
+footer a:hover { color: var(--mm-accent); }
+
+/* result titles: one solid pink (no lighter highlighted words); visited links stay the dimmer purple-pink (2026-12-26) */
+#urls .result h3 a, #urls .result h3 a .highlight, #urls .result h3 a span { color: var(--mm-accent) !important; -webkit-text-fill-color: currentColor; background: none; }
+#urls .result h3 a:visited, #urls .result h3 a:visited .highlight, #urls .result h3 a:visited span { color: #9470cc !important; }

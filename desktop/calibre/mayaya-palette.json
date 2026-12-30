@@ -1,0 +1,25 @@
+{
+ "dark_palettes": {
+  "Mayaya": {
+   "Accent": "#eec1eb",
+   "AlternateBase": "#1a1a1a",
+   "Base": "#121212",
+   "BrightText": "#ffffff",
+   "Button": "#2a2a2a",
+   "ButtonText": "#eeeeee",
+   "ButtonText-disabled": "#7f7f7f",
+   "Highlight": "#eec1eb",
+   "HighlightedText": "#121212",
+   "HighlightedText-disabled": "#555555",
+   "Link": "#eec1eb",
+   "LinkVisited": "#d9a6d5",
+   "PlaceholderText": "#8a8a8a",
+   "Text": "#eeeeee",
+   "Text-disabled": "#7f7f7f",
+   "ToolTipBase": "#1e1e1e",
+   "ToolTipText": "#eec1eb",
+   "Window": "#1e1e1e",
+   "WindowText": "#eeeeee"
+  }
+ }
+}

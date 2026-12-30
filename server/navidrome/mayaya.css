@@ -1,0 +1,387 @@
+/* mayaya.moe look for Navidrome, injected by SWAG sub_filter.
+   Added 2026-12-26. Only stable class names are used (Mui*, react-jinke player,
+   rc-slider, aria attributes): react-admin/Navidrome's own classes are jssNNN
+   in production builds. !important is needed because JSS injects its styles
+   after this file. Works on top of any Navidrome theme, best with "Dark". */
+:root {
+    --mm-accent: #EEC1EB;
+    --mm-accent-hover: #f8def6;
+    --mm-on-accent: #121212;
+    --mm-bg: #121212;
+    --mm-card: #1e1e1e;
+    --mm-line: rgb(238 193 235 / 16%);
+    --mm-accent-soft: rgb(238 193 235 / 10%);
+    color-scheme: dark;
+}
+
+html,
+body,
+#root {
+    background: var(--mm-bg) !important;
+}
+
+body,
+.MuiTypography-root,
+.MuiButton-root,
+.MuiInputBase-root,
+.MuiTableCell-root,
+.MuiMenuItem-root,
+.MuiListItemText-primary,
+.MuiChip-root,
+.MuiTab-root {
+    font-family: system-ui, sans-serif !important;
+}
+
+::selection {
+    background: var(--mm-accent);
+    color: var(--mm-on-accent);
+}
+
+/* top bar: dark with a soft pink line, like the site's nav pill */
+.MuiAppBar-root {
+    background: rgb(18 18 18 / 88%) !important;
+    color: #eee !important;
+    border-bottom: 1px solid var(--mm-line);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 35%) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* sidebar */
+.MuiDrawer-paper,
+.MuiDrawer-docked .MuiPaper-root {
+    background: var(--mm-bg) !important;
+    border-right: 0 !important;
+}
+
+.MuiDrawer-root a.MuiMenuItem-root,
+.MuiDrawer-root .MuiListItem-root {
+    border-radius: 999px !important;
+    margin: 2px 8px !important;
+}
+
+.MuiDrawer-root a.MuiMenuItem-root:hover,
+.MuiDrawer-root .MuiListItem-button:hover {
+    background: var(--mm-accent-soft) !important;
+}
+
+.MuiDrawer-root a[aria-current="page"] {
+    background: var(--mm-accent) !important;
+    color: var(--mm-on-accent) !important;
+}
+
+.MuiDrawer-root a[aria-current="page"] .MuiListItemIcon-root,
+.MuiDrawer-root a[aria-current="page"] svg {
+    color: var(--mm-on-accent) !important;
+}
+
+/* surfaces */
+.MuiPaper-root:not(.MuiAppBar-root, .MuiDrawer-paper) {
+    background-color: var(--mm-card) !important;
+    color: #eee;
+}
+
+.MuiPaper-rounded {
+    border-radius: 12px !important;
+}
+
+.MuiCard-root,
+.MuiDialog-paper,
+.MuiPopover-paper,
+.MuiMenu-paper {
+    border: 1px solid var(--mm-line);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 40%) !important;
+}
+
+.MuiDialog-paper {
+    border-radius: 16px !important;
+}
+
+.MuiMenu-paper .MuiMenuItem-root {
+    border-radius: 8px;
+    margin: 0 4px;
+}
+
+.MuiMenuItem-root:hover,
+.MuiListItem-button:hover {
+    background: var(--mm-accent-soft) !important;
+}
+
+.MuiListItem-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected {
+    background: rgb(238 193 235 / 18%) !important;
+}
+
+/* tables (song lists) */
+.MuiTable-root,
+.MuiTableCell-root,
+.MuiTableCell-head {
+    background-color: transparent !important;
+}
+
+.MuiTableCell-root {
+    border-bottom-color: #242424 !important;
+}
+
+.MuiTableCell-head {
+    color: #aaa !important;
+    font-weight: 600 !important;
+}
+
+.MuiTableRow-hover:hover {
+    background: var(--mm-accent-soft) !important;
+}
+
+.MuiTableRow-root.Mui-selected,
+.MuiTableRow-root.Mui-selected:hover {
+    background: rgb(238 193 235 / 18%) !important;
+}
+
+/* accent colour everywhere the theme used its primary */
+.MuiButton-containedPrimary,
+.MuiButton-contained.MuiButton-containedPrimary,
+.MuiFab-primary,
+.MuiChip-colorPrimary,
+.MuiBadge-colorPrimary {
+    background-color: var(--mm-accent) !important;
+    color: var(--mm-on-accent) !important;
+}
+
+.MuiButton-containedPrimary:hover,
+.MuiFab-primary:hover {
+    background-color: var(--mm-accent-hover) !important;
+}
+
+.MuiButton-root {
+    border-radius: 999px !important;
+}
+
+.MuiButton-textPrimary,
+.MuiButton-outlinedPrimary,
+.MuiIconButton-colorPrimary,
+.MuiTypography-colorPrimary,
+.MuiLink-root,
+.MuiCheckbox-colorPrimary.Mui-checked,
+.MuiRadio-colorPrimary.Mui-checked,
+.MuiSwitch-colorPrimary.Mui-checked,
+.MuiSlider-colorPrimary,
+.MuiCircularProgress-colorPrimary,
+.MuiTab-textColorPrimary.Mui-selected,
+.MuiFormLabel-root.Mui-focused,
+.MuiInputLabel-root.Mui-focused,
+.MuiSvgIcon-colorPrimary {
+    color: var(--mm-accent) !important;
+}
+
+.MuiButton-outlinedPrimary {
+    border-color: var(--mm-line) !important;
+}
+
+.MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track,
+.MuiTabs-indicator,
+.MuiLinearProgress-barColorPrimary {
+    background-color: var(--mm-accent) !important;
+}
+
+.MuiLinearProgress-colorPrimary {
+    background-color: var(--mm-accent-soft) !important;
+}
+
+.MuiInput-underline::after,
+.MuiFilledInput-underline::after {
+    border-bottom-color: var(--mm-accent) !important;
+}
+
+.MuiOutlinedInput-root {
+    border-radius: 999px !important;
+}
+
+.MuiOutlinedInput-multiline {
+    border-radius: 12px !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: var(--mm-accent) !important;
+}
+
+.MuiFilledInput-root {
+    background-color: var(--mm-card) !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* album grid tiles: rounded covers with the site's pink ring on hover */
+.MuiGridListTile-tile {
+    border-radius: 12px;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.MuiGridListTile-root:hover .MuiGridListTile-tile {
+    box-shadow: 0 0 0 2px var(--mm-accent), 0 6px 12px rgb(0 0 0 / 30%);
+    transform: translateY(-2px);
+}
+
+.MuiGridListTileBar-root {
+    background: linear-gradient(to top, rgb(18 18 18 / 90%), rgb(18 18 18 / 30%)) !important;
+}
+
+/* pagination: current page */
+.MuiPaginationItem-page.Mui-selected,
+.MuiPagination-ul button[aria-current="true"] {
+    background-color: var(--mm-accent) !important;
+    color: var(--mm-on-accent) !important;
+}
+
+/* tooltips and snackbars */
+.MuiTooltip-tooltip {
+    background: var(--mm-card) !important;
+    border: 1px solid var(--mm-line);
+    color: #eee !important;
+}
+
+.MuiSnackbarContent-root {
+    background: var(--mm-card) !important;
+    border: 1px solid var(--mm-line);
+    border-radius: 999px !important;
+    color: #eee !important;
+}
+
+/* music player (react-jinke-music-player): the green #31c27c becomes pink */
+.react-jinke-music-player-main .music-player-panel {
+    background-color: rgb(18 18 18 / 92%) !important;
+    border-top: 1px solid var(--mm-line);
+    box-shadow: 0 -4px 14px rgb(0 0 0 / 35%) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.react-jinke-music-player-main .music-player-panel .panel-content .rc-slider-track,
+.react-jinke-music-player-main .music-player-panel .panel-content .rc-slider-handle,
+.react-jinke-music-player-mobile-progress .rc-slider-track,
+.react-jinke-music-player-mobile-progress .rc-slider-handle,
+.react-jinke-music-player-mobile-play-model-tip,
+.rc-slider-track {
+    background-color: var(--mm-accent) !important;
+}
+
+.rc-slider-handle {
+    border-color: var(--mm-accent) !important;
+}
+
+.rc-slider-handle:active,
+.rc-slider-handle-dragging.rc-slider-handle-dragging.rc-slider-handle-dragging {
+    box-shadow: 0 0 0 4px var(--mm-accent-soft) !important;
+}
+
+.react-jinke-music-player-main svg:hover,
+.react-jinke-music-player-main svg:active,
+.react-jinke-music-player-main .loading svg,
+.react-jinke-music-player-main .lyric-btn-active,
+.react-jinke-music-player-main .lyric-btn-active svg,
+.react-jinke-music-player-main .music-player-lyric,
+.audio-lists-panel-content .audio-item.playing,
+.audio-lists-panel-content .audio-item.playing svg,
+.audio-lists-panel-content .audio-item:hover .group svg {
+    color: var(--mm-accent) !important;
+}
+
+.react-jinke-music-player-main ::-webkit-scrollbar-thumb {
+    background-color: #3a3a3a !important;
+}
+
+.audio-lists-panel-sortable-highlight-bg {
+    background-color: rgb(238 193 235 / 15%) !important;
+}
+
+.react-jinke-music-player-main .audio-lists-panel,
+.react-jinke-music-player-mobile {
+    background-color: var(--mm-card) !important;
+    border: 1px solid var(--mm-line);
+}
+
+.react-jinke-music-player-main .audio-lists-panel {
+    border-radius: 16px 16px 0 0;
+}
+
+/* login page */
+.MuiAvatar-root {
+    background-color: var(--mm-accent) !important;
+    color: var(--mm-on-accent) !important;
+}
+
+* {
+    scrollbar-color: #3a3a3a transparent;
+}
+
+/* login card (normally skipped: Authelia passes Remote-User) */
+.MuiCard-root a {
+    color: var(--mm-accent) !important;
+}
+
+/* ---- fixes 2026-12-26 (user feedback) ---- */
+
+/* selected sidebar item on hover: pink pill turns white (it went dark before) */
+.MuiDrawer-root a.MuiMenuItem-root[aria-current="page"]:hover {
+    background: #fff !important;
+    color: var(--mm-on-accent) !important;
+}
+
+/* collapsed sidebar (55px): centre the icons and make the selected pill a circle */
+.MuiDrawer-paper {
+    container-type: inline-size;
+}
+
+@container (max-width: 100px) {
+    .MuiDrawer-root .MuiMenuItem-root,
+    .MuiDrawer-root .MuiListItem-root {
+        box-sizing: border-box;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        margin: 2px auto !important;
+        padding: 0 8px !important;
+        overflow: hidden;
+        border-radius: 999px !important;
+    }
+
+    .MuiDrawer-root .MuiListItemIcon-root {
+        min-width: 40px !important;
+    }
+}
+
+/* menus that contain their own card/paper (account menu header):
+   no second border/shadow inside the menu */
+.MuiPopover-paper .MuiPaper-root,
+.MuiMenu-paper .MuiPaper-root,
+.MuiPopover-paper .MuiCard-root,
+.MuiMenu-paper .MuiCard-root {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* toggle groups (album list "Layout: Grid / Table"): one pill, plain segments */
+.MuiButtonGroup-root {
+    border: 1px solid var(--mm-line);
+    border-radius: 999px !important;
+    overflow: hidden;
+}
+
+.MuiButtonGroup-grouped {
+    border-radius: 0 !important;
+    border-color: var(--mm-line) !important;
+    padding: 4px 14px !important;
+}
+
+.MuiButtonGroup-grouped.MuiButton-textPrimary {
+    background: var(--mm-accent-soft) !important;
+}
+
+/* the theme's blue secondary colour becomes muted grey */
+.MuiButton-textSecondary,
+.MuiButton-outlinedSecondary,
+.MuiIconButton-colorSecondary,
+.MuiTypography-colorSecondary {
+    color: #aaa !important;
+}

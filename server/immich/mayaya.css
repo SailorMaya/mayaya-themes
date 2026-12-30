@@ -1,0 +1,52 @@
+/* mayaya.moe look for Immich v4 (added 2026-12-26). Injected by a reverse proxy
+   (nginx sub_filter).
+   Only dark mode is recoloured; the pink scale replaces Immich's blue. */
+.dark {
+    --immich-ui-primary-950: #fdf6fc;
+    --immich-ui-primary-900: #fbeefa;
+    --immich-ui-primary-800: #f8e1f6;
+    --immich-ui-primary-700: #f4d4f1;
+    --immich-ui-primary-600: #f1caee;
+    --immich-ui-primary-500: #EEC1EB;
+    --immich-ui-primary-400: #8f6f8c;
+    --immich-ui-primary-300: #6e566c;
+    --immich-ui-primary-200: #4d3d4c;
+    --immich-ui-primary-100: #2a222a;
+    --immich-ui-primary-50: #1a151a;
+    --immich-ui-info-500: #EEC1EB;
+    --immich-dark-primary: 238 193 235;
+    --immich-dark-bg: 18 18 18;
+    --immich-dark-gray: 30 30 30;
+    --immich-dark-fg: 238 238 238;
+}
+.dark body, .dark { background-color: #121212; }
+html.dark { color-scheme: dark; }
+body { font-family: system-ui, sans-serif; }
+::selection { background: #EEC1EB; color: #121212; }
+.dark * { scrollbar-color: #3a3a3a #121212; }
+
+/* light mode: same idea with deeper pinks so text stays readable on white */
+:root:not(.dark) {
+    --immich-ui-primary-50: #fcf3fb;
+    --immich-ui-primary-100: #f8e3f6;
+    --immich-ui-primary-200: #f0c8ec;
+    --immich-ui-primary-300: #e2a3dd;
+    --immich-ui-primary-400: #c97cc2;
+    --immich-ui-primary-500: #a85a9f;
+    --immich-ui-primary-600: #8a4782;
+    --immich-ui-primary-700: #6c3666;
+    --immich-ui-primary-800: #4d264a;
+    --immich-ui-primary-900: #30172e;
+    --immich-ui-primary-950: #1c0d1b;
+    --immich-primary: 168 90 159;
+}
+
+/* login: no giant flower behind the card; card like the site's */
+.\-z-10 > img[alt="Immich logo"] { display: none; }
+.dark .rounded-2xl.max-w-xl.border {
+    border-color: rgba(238, 193, 235, 0.16);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+.dark .rounded-2xl.max-w-xl.border > div { background-color: #1e1e1e; }
+.dark button.bg-primary { font-weight: 700; }
+.dark button.bg-primary:not(:disabled):hover { background-color: #ffffff; color: #121212; }

@@ -1,0 +1,145 @@
+/* mayaya.moe look for FileBrowser Quantum, loaded through
+   frontend.styling.customCSS in config.yaml. Added 2026-12-26.
+   Palette: #121212 background, #1e1e1e cards, pink accent #EEC1EB.
+   Text on the pink accent is dark (#121212): the stock CSS uses #fff there. */
+:root,
+:root.dark-mode,
+.dark-mode {
+    --primaryColor: #EEC1EB !important;
+    --mm-accent: #EEC1EB;
+    --mm-on-accent: #121212;
+    --mm-line: rgb(238 193 235 / 16%);
+    --mm-accent-soft: rgb(238 193 235 / 10%);
+}
+
+.dark-mode {
+    --background: #121212;
+    --alt-background: #1e1e1e;
+    --surfacePrimary: #1e1e1e;
+    --surfaceSecondary: #2a2a2a;
+    --divider: rgb(238 193 235 / 12%);
+    --textPrimary: #eee;
+    --textSecondary: #aaa;
+    --iconBackground: #1a1a1a;
+    --hoverOverlay: rgb(238 193 235 / 8%);
+    --panel-bg: color-mix(in srgb, #1e1e1e 70%, transparent);
+}
+
+body,
+input,
+button,
+select,
+textarea {
+    font-family: system-ui, sans-serif;
+}
+
+::selection {
+    background: var(--mm-accent);
+    color: var(--mm-on-accent);
+}
+
+/* dark text wherever the accent is a background */
+.button:not(.button--flat, .button--red, .button--blue, .action),
+.action .counter,
+button.active,
+.listing-items .listing-item.current-item,
+.listing-items .listing-item.activebutton,
+.custom-badge,
+.tree-node.current-item,
+.quick-toggles .active,
+.active-settings,
+.queue-count-badge,
+.queue-item.current,
+.repeat-one-btn.active,
+.nav-button:hover,
+.nav-button.active,
+#breadcrumbs ul li a:hover,
+.drag-over,
+.searchContext,
+.searchContext.input,
+.searchContext.input option:hover,
+.mobile-boxes,
+.source-badge,
+.fab-button--neutral:hover:not(:disabled),
+.fab-button--primary,
+.notification-item.success,
+.notification-item.action,
+.toast--info {
+    color: var(--mm-on-accent) !important;
+}
+
+.button:not(.button--flat, .button--red, .button--blue, .action) i,
+.quick-toggles .active i,
+.active-settings i,
+.listing-items .listing-item.current-item i,
+.tree-node.current-item i,
+.fab-button--primary i,
+.nav-button:hover i,
+.nav-button.active i,
+#breadcrumbs ul li a:hover i,
+.searchContext i {
+    color: var(--mm-on-accent) !important;
+}
+
+/* pill buttons like the site */
+.button:not(.button--settings-control) {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.button:not(.button--flat, .button--red, .button--blue, .action):hover:not([disabled]) {
+    background: #f8def6;
+}
+
+/* inputs */
+input:not([type="checkbox"], [type="radio"], [type="range"]),
+select,
+textarea {
+    border-color: var(--mm-line);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--mm-accent) !important;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--mm-accent-soft);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+    accent-color: var(--mm-accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--mm-accent);
+    outline-offset: 2px;
+}
+
+/* cards: pink ring on hover, like the site's cards */
+.card {
+    background: #1e1e1e;
+    border-color: #2a2a2a;
+}
+
+.listing-item:hover {
+    box-shadow: inset 0 0 0 1px var(--mm-line);
+}
+
+* {
+    scrollbar-color: #3a3a3a transparent;
+}
+
+/* sidebar user card (name, settings, logout): transparent icon buttons, keep light text */
+.user-card .action,
+.user-card .action i,
+.user-card .person-button__name {
+    color: var(--textPrimary) !important;
+}
+
+.user-card .action:hover i {
+    color: var(--mm-accent) !important;
+}

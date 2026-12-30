@@ -1,0 +1,152 @@
+/* mayaya.moe look for Audiobookshelf v3, injected by SWAG
+   sub_filter. Added 2026-12-26. ABS v3 keeps its theme in --tc-* variables on
+   html.theme-dark / theme-black / theme-light; all three get the site palette
+   (#121212 background, #1e1e1e cards, pink accent #EEC1EB). */
+html.theme-dark,
+html.theme-black,
+html.theme-light,
+html {
+    --mm-accent: #EEC1EB;
+    --mm-on-accent: #121212;
+    --mm-line: rgb(238 193 235 / 16%);
+    --mm-accent-soft: rgb(238 193 235 / 10%);
+
+    --tc-primary: #121212;
+    --tc-primary-hover: #1e1e1e;
+    --tc-background: #1e1e1e;
+    --tc-background-hover: rgb(238 193 235 / 10%);
+    --tc-background-read-only: #242424;
+    --tc-background-disabled: #242424;
+    --tc-foreground: #eee;
+    --tc-foreground-muted: #ccc;
+    --tc-foreground-subdued: #999;
+    --tc-border: #2a2a2a;
+    --tc-disabled: #777;
+    --tc-read-only: #ccc;
+    --tc-checkbox-disabled: #777;
+    --tc-checkbox-bg-disabled: #242424;
+    --tc-button-selected-bg: rgb(238 193 235 / 20%);
+    --tc-button-foreground-muted: #eee;
+    --tc-button-foreground: #fff;
+    --tc-dropdown-item-hover: rgb(238 193 235 / 8%);
+    --tc-dropdown-item-focused: rgb(238 193 235 / 12%);
+    --tc-dropdown-item-selected: #EEC1EB;
+    --tc-dropdown-menu-border: rgb(238 193 235 / 16%);
+    --tc-nav-item-hover: rgb(238 193 235 / 8%);
+    --tc-nav-item-selected: rgb(238 193 235 / 14%);
+    --tc-table-header-bg: #1a1a1a;
+    --tc-table-row-bg-even: #171717;
+    --tc-table-row-bg-hover: rgb(238 193 235 / 6%);
+    --tc-page-gradient: linear-gradient(to right bottom, #161616, #121212);
+    --tc-modal-content-box-shadow: 0 10px 28px rgb(0 0 0 / 55%);
+    --tc-shadow-media-player: 0 -4px 14px rgb(0 0 0 / 35%);
+    --tc-track-bg: #2a2a2a;
+    --tc-track-progress: #EEC1EB;
+    --heatmap-bg-color: #121212;
+    --heatmap-intensity-0: #1e1e1e;
+    --heatmap-intensity-1: #5b4459;
+    --heatmap-intensity-2: #8e6a8b;
+    --heatmap-intensity-3: #c296bf;
+    --heatmap-intensity-4: #EEC1EB;
+
+    /* dark shelves instead of the wood texture (html carries it inline) */
+    --bookshelf-texture-img: none !important;
+    --bookshelf-divider-bg: linear-gradient(180deg, rgb(238 193 235 / 22%) 0%, rgb(238 193 235 / 8%) 100%) !important;
+
+    color-scheme: dark;
+    background: #121212;
+}
+
+body {
+    background: #121212;
+}
+
+body,
+input,
+button,
+select,
+textarea {
+    font-family: system-ui, sans-serif;
+}
+
+::selection {
+    background: var(--mm-accent);
+    color: var(--mm-on-accent);
+}
+
+/* ABS's green and yellow highlight colours become the pink accent */
+.bg-accent {
+    background-color: var(--mm-accent) !important;
+    color: var(--mm-on-accent);
+}
+
+.text-accent,
+.text-yellow-400 {
+    color: var(--mm-accent) !important;
+}
+
+.bg-yellow-400 {
+    background-color: var(--mm-accent) !important;
+}
+
+.border-yellow-400,
+.border-accent {
+    border-color: var(--mm-accent) !important;
+}
+
+/* inputs: pink focus ring */
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--mm-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--mm-accent-soft) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+    accent-color: var(--mm-accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--mm-accent);
+    outline-offset: 2px;
+}
+
+/* the "Submit"/primary buttons: pill shape */
+button.bg-success,
+button.bg-accent,
+.btn {
+    border-radius: 999px;
+}
+
+button.bg-accent:hover {
+    background-color: #f8def6 !important;
+}
+
+* {
+    scrollbar-color: #3a3a3a transparent;
+}
+
+/* login card: OIDC "Login with ..." button as a pink pill */
+a[href*="/auth/openid"] {
+    background: var(--mm-accent) !important;
+    border-color: var(--mm-accent) !important;
+    border-radius: 999px !important;
+    color: var(--mm-on-accent) !important;
+    font-weight: 600;
+    transition: background-color 0.15s;
+}
+
+a[href*="/auth/openid"]:hover {
+    background: #f8def6 !important;
+}
+
+.max-w-md.rounded-lg.border,
+.max-w-lg.rounded-lg.border {
+    border-radius: 12px !important;
+    border-color: var(--mm-line) !important;
+}

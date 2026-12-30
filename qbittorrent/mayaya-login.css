@@ -1,0 +1,39 @@
+
+/* ==== mayaya.moe look (added 2026-12-26) ==== */
+:root { color-scheme: dark; }
+body {
+    background: #121212;
+    color: #e6e6e6;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+}
+#main h1 { font-weight: 600; font-size: 1.6rem; margin-bottom: 1rem; }
+#logo img { height: 9em; border-radius: 50%; box-shadow: 0 0 0 3px #EEC1EB; }
+#formplace {
+    margin-top: 1.2rem;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #1e1e1e;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+    min-width: 260px;
+}
+label { color: #bbb; }
+.login-input {
+    background: #121212;
+    color: #eee;
+    border: 1px solid rgb(238 193 235 / 16%);
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+}
+.login-input:focus { outline: none; border-color: #EEC1EB; box-shadow: 0 0 0 2px rgb(238 193 235 / 10%); }
+#loginButton {
+    margin-top: 0.4rem;
+    background: #EEC1EB;
+    color: #121212;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#loginButton:hover { background: #d7a6d3; }
+#error_msg { color: #ff8a8a; }

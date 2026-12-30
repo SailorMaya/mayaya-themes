@@ -1,0 +1,53 @@
+$HOME/.config/kitty/theme.conf|killall -SIGUSR1 kitty
+## name: Mayaya
+## blurb: mayaya.moe look - #121212 background, pink #EEC1EB accent
+
+foreground               #eeeeee
+background               #121212
+selection_foreground     #121212
+selection_background     #eec1eb
+
+cursor                   #eec1eb
+cursor_text_color        #121212
+
+url_color                #eec1eb
+
+active_tab_foreground    #121212
+active_tab_background    #eec1eb
+inactive_tab_foreground  #a8a8a8
+inactive_tab_background  #1e1e1e
+
+active_border_color      #eec1eb
+inactive_border_color    #2a2a2a
+
+# black
+color0   #1e1e1e
+color8   #4a4a4a
+
+# red
+color1   #f28b9b
+color9   #ff9fb0
+
+# green
+color2   #9fd8a8
+color10  #b5e8bd
+
+# yellow
+color3   #f6d38f
+color11  #f9e0ad
+
+# blue
+color4   #9fb7ef
+color12  #b6c8f5
+
+# magenta
+color5   #eec1eb
+color13  #f5d6f3
+
+# cyan
+color6   #9fd8d8
+color14  #b8e6e6
+
+# white
+color7   #d8d8d8
+color15  #ffffff

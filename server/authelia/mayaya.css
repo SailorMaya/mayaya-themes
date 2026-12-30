@@ -1,0 +1,96 @@
+/* mayaya.moe look for Authelia 4.39, added 2026-12-26.
+   Injected by a reverse proxy (nginx sub_filter) (Authelia's CSP allows same-origin stylesheets only).
+   Authelia's UI is Tailwind with theme variables on [data-theme], so most of
+   this is just the palette. */
+body[data-theme],
+body[data-theme] [data-theme] {
+    --background: #121212;
+    --foreground: #eeeeee;
+    --card: #1e1e1e;
+    --card-foreground: #eeeeee;
+    --popover: #1e1e1e;
+    --popover-foreground: #eeeeee;
+    --primary: #EEC1EB;
+    --primary-foreground: #121212;
+    --secondary: #EEC1EB;
+    --secondary-foreground: #121212;
+    --muted: #1a1a1a;
+    --muted-foreground: rgba(238, 238, 238, 0.6);
+    --accent: rgba(238, 193, 235, 0.12);
+    --accent-foreground: #EEC1EB;
+    --info: #EEC1EB;
+    --info-foreground: #121212;
+    --border: rgba(238, 193, 235, 0.16);
+    --input: rgba(238, 193, 235, 0.18);
+    --ring: #EEC1EB;
+    --radius: 14px;
+    --custom-icon: #EEC1EB;
+    --custom-loading-bar: #EEC1EB;
+    --divider: rgba(238, 193, 235, 0.16);
+    --font-sans: system-ui, sans-serif;
+    color-scheme: dark;
+}
+html, body { background: #121212 !important; font-family: system-ui, sans-serif !important; }
+::selection { background: #EEC1EB; color: #121212; }
+
+/* the sign-in column becomes a card */
+[class*="max-w-[444px]"] {
+    background: #1e1e1e;
+    border: 1px solid rgba(238, 193, 235, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.25rem !important;
+}
+
+/* round avatar with the pink ring the site uses */
+#UserSvg {
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #EEC1EB;
+    padding: 2px;
+}
+
+/* inputs: pill shaped */
+input[data-slot="floating-input"],
+input:not([type="checkbox"]):not([type="hidden"]) {
+    border-radius: 999px !important;
+    background: #121212 !important;
+    padding-left: 1.25rem !important;
+}
+input[data-slot="floating-input"] + label { left: 1.25rem !important; }
+input:focus { border-color: #EEC1EB !important; }
+/* the password eye button */
+button[aria-label="Toggle password visibility"] { right: 0.9rem !important; }
+/* one-time code boxes stay compact */
+#otp-input input,
+[id^="otp-input"] input { padding-left: 0 !important; border-radius: 12px !important; }
+
+/* buttons: pink pill with dark text, white on hover */
+button[data-slot="button"] {
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+button[data-slot="button"][data-variant="default"]:hover,
+button[data-slot="button"][data-variant="secondary"]:hover {
+    background-color: #ffffff !important;
+    color: #121212 !important;
+}
+button[data-slot="button"][data-variant="outline"] {
+    border-color: #EEC1EB !important;
+    color: #EEC1EB !important;
+    background: transparent !important;
+}
+button[data-slot="button"][data-variant="outline"]:hover {
+    background: #EEC1EB !important;
+    color: #121212 !important;
+}
+#language-button:hover { background: rgba(238, 193, 235, 0.12) !important; color: #EEC1EB; }
+
+#reset-password-button,
+a { color: #EEC1EB; }
+a[href*="authelia.com"] { color: #777 !important; }
+
+/* checkbox */
+#remember-checkbox { border-color: rgba(238, 193, 235, 0.4) !important; }
